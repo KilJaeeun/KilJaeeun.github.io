@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jaeeun Kil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Roboto+Mono&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet academic homepage in the al-folio / tridao.me spirit
+   IDEA: a one-page CV that reads top to bottom
+   PICTURE: portrait on the right of the intro
+   COLOUR and TYPE: white ground, near-black text, one magenta link colour; Roboto 300
+   LAYOUT: thin top nav, 800px column, sections with light headers */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1c1d);--ink:light-dark(#222,#e6e6e6);--mute:light-dark(#6b6b6b,#9a9a9a);--line:light-dark(#e8e8e8,#333);--ac:light-dark(#b509ac,#e37ce0);--chip:light-dark(#f6f6f6,#262628)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.6 Roboto,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
+b,strong{font-weight:500}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+h2{font-weight:300;font-size:30px;line-height:1.2;margin:44px 0 14px}
+.todo{background:light-dark(#fff4c2,#4a3f12);color:inherit;padding:0 4px;border-radius:3px;font-size:.9em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);box-shadow:0 1px 3px rgba(0,0,0,.04)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;flex-wrap:wrap}
+nav .me{font-weight:400;color:var(--ink)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0;font-size:15px}
+nav ul a{color:var(--ink);display:inline-block;padding:10px 0}
+nav ul a:hover{color:var(--ac);text-decoration:none}
+</style>
+<nav><div class="wrap">
+  <a class="me" href="#about">Jaeeun Kil</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#publications">Publications</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#talks">Talks</a></li>
+    <li><a href="#notes">Notes</a></li>
+    <li><a href="https://kils-log-of-develop.tistory.com">Blog</a></li>
+    <li><a href="https://github.com/KilJaeeun">GitHub</a></li>
+  </ul>
+</div></nav>
+
+<style>
+.intro{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:40px;padding-top:44px}
+.intro h1{font-weight:300;font-size:42px;line-height:1.1;margin:0 0 18px}
+.intro p{margin:0 0 12px}
+.ko{color:var(--mute);font-size:20px;margin-left:6px}
+.photo{width:230px;aspect-ratio:4/5;border-radius:4px;background:var(--chip);display:grid;place-items:center;text-align:center;color:var(--mute);font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.photo img{width:100%;height:100%;object-fit:cover;border-radius:4px}
+.mail{font:13px "Roboto Mono",monospace;color:var(--mute);margin-top:10px;text-align:center}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px}
+ul.int{margin:4px 0 0;padding-left:22px}
+@media(max-width:640px){.intro{grid-template-columns:1fr;gap:20px}.side{order:-1;justify-self:start}.photo{width:160px}.intro h1{font-size:34px}}
+</style>
+<main class="wrap">
+<section id="about" class="intro">
+  <div>
+    <h1>Jaeeun Kil<span class="ko">길재은</span></h1>
+    <p>ML Systems Researcher &amp; Engineer at <a href="https://www.ncloud.com">NAVER Cloud</a>, working on LLM inference and efficient AI for HyperCLOVA X.</p>
+    <p>Previously: MLOps (RecsysOps) Backend Engineer at <a href="https://www.navercorp.com">NAVER</a>.<br>
+       B.S. in Computer Engineering, Hongik University.</p>
+    <p class="links">
+      <a href="https://github.com/KilJaeeun">GitHub</a>
+      <a href="https://kils-log-of-develop.tistory.com">Blog</a>
+      <a href="https://www.linkedin.com/in/jaeeun-kil-584242248/">LinkedIn</a>
+    </p>
+    <h2 style="margin-top:28px">Research Interests</h2>
+    <p style="margin:0">Systems for large language models, with a focus on efficient inference:</p>
+    <ul class="int">
+      <li>KV cache reuse and management across models and requests.</li>
+      <li>Speculative decoding and drafter training.</li>
+      <li>Performance modeling of LLM training and serving.</li>
+    </ul>
+  </div>
+  <div class="side">
+    <div class="photo"><img src="profile.jpg" alt="Jaeeun Kil"></div>
+    <div class="mail">kje2952 [at] gmail (dot) com</div>
+  </div>
+</section>
+
+<style>
+.pub{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.pub:last-of-type{border-bottom:1px solid var(--line)}
+.venue{align-self:start;background:var(--ac);color:#fff;font-size:12px;font-weight:500;text-align:center;padding:4px 6px;border-radius:3px}
+.venue.sub{background:var(--mute)}
+.pt{font-weight:500;margin:0 0 2px}
+.au{margin:0 0 2px}.au b{text-decoration:underline;text-underline-offset:3px}
+.vn{margin:0 0 6px;color:var(--mute);font-style:italic}
+.btns{display:flex;flex-wrap:wrap;gap:6px}
+.btns a,.btns span{font-size:12px;border:1px solid var(--ac);color:var(--ac);padding:2px 10px;border-radius:3px}
+.btns span{border-color:var(--line);color:var(--mute)}
+.note{font-size:13px;color:var(--mute);margin:10px 0 0}
+@media(max-width:560px){.pub{grid-template-columns:1fr;gap:8px}.venue{justify-self:start}}
+</style>
+<section id="publications">
+  <h2>Publications</h2>
+  <div id="pubs"></div>
+  <p class="note">* Equal contribution. Underlined: me.</p>
+</section>
+
+<style>
+.job{padding:6px 0 18px}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 16px;align-items:baseline}
+.jh h3{font-weight:500;font-size:18px;margin:0}
+.when{color:var(--mute);font-size:14px;white-space:nowrap}
+.role{margin:0 0 6px;font-style:italic;color:var(--mute)}
+.job ul{margin:0;padding-left:22px}.job li{margin-bottom:4px}
+</style>
+<section id="experience">
+  <h2>Experience</h2>
+  <div class="job">
+    <div class="jh"><h3>NAVER Cloud</h3><span class="when">Nov 2024 – Present</span></div>
+    <p class="role">LLM Inference &amp; Research Engineer</p>
+    <ul>
+      <li><b>Distributed serving for AI Factory.</b> Benchmarked llm-d and LMCache, including agentic workloads; the validated stack was adopted into NAVER Cloud's AI Factory product for HyperCLOVA X serving.</li>
+      <li><b>Performance modeling.</b> Built training (fine-tuning, distillation) and inference time models that power the internal serving performance dashboard across model and hardware configurations.</li>
+      <li><b>Omni-modal inference system.</b> Decomposed the monolithic encoder–LLM–decoder of HyperCLOVA X SEED 8B Omni into independently scalable services, with modality-level resource isolation; implemented Ulysses Sequence Parallelism (USP). <a href="https://github.com/NAVER-Cloud-HyperCLOVA-X/OmniServe">[code]</a> <a href="https://clova.ai/en/tech-blog/hyperclova-x-8b-omni-serving-deep-dive-from-architecture-design-to-performance-optimization">[blog]</a></li>
+      <li><b>Dynamic speculative decoding.</b> Built an adaptive draft-length mechanism with QPS-aware fallback: 37% lower latency while avoiding a 20–50% throughput regression under high concurrency. <a href="https://clova.ai/en/tech-blog/breaking-the-speed-barrier-how-we-implemented-speculative-decoding-for-hyperclova-x">[blog]</a></li>
+      <li><b>Accelerator migration.</b> Moved CLOVA X serving from NVIDIA A100 to Intel Gaudi 2.</li>
+    </ul>
+  </div>
+  <div class="job">
+    <div class="jh"><h3>NAVER</h3><span class="when">Jun 2021 – Nov 2024</span></div>
+    <p class="role">MLOps (RecsysOps) Backend Engineer</p>
+    <ul>
+      <li>Owned infrastructure, data pipelines and model serving for AiRSPACE, NAVER's location- and preference-aware personalized restaurant recommendation system.</li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;padding:8px 0;border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list .d{color:var(--mute);font-size:14px;white-space:nowrap}
+@media(max-width:560px){.list li{grid-template-columns:1fr;gap:0}}
+</style>
+<section id="talks">
+  <h2>Talks</h2>
+  <ul class="list">
+    <li><span class="d">Talk</span><span>Serving HyperCLOVA X SEED 8B Omni with Ulysses Sequence Parallelism — <i>vLLM Meetup</i> · <a href="https://github.com/NAVER-Cloud-HyperCLOVA-X/OmniServe">code</a></span></li>
+  </ul>
+</section>
+
+<section id="notes">
+  <h2>Notes</h2>
+  <ul class="list">
+    <li><span class="d">2026</span><span><a href="https://kiljaeeun.github.io/hbf-training-distillation/">Knowledge distillation cost with High Bandwidth Flash (HBF)</a></span></li>
+  </ul>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <ul class="list">
+    <li><span class="d">2017 – 2021</span><span><b>Hongik University</b> — B.S. in Computer Engineering</span></li>
+  </ul>
+</section>
+</main>
+
+<style>
+footer{margin-top:56px;background:light-dark(#222,#111);color:#ccc;text-align:center;font-size:13px;padding:14px}
+</style>
+<footer>© 2026 Jaeeun Kil.</footer>
+
+<script>
+{
+const pubs=[
+  {v:"Under review",sub:true,t:"PANORAMA",a:"<b>Jaeeun Kil</b>*, et al.",vn:"Cross-model KV cache reuse for LLM serving · under review",l:[]},
+  {v:"ICLR 2026",t:"ICaRus: Identical Cache Reuse for Efficient Multi-Model Inference",a:"Sunghyeon Woo*, <b>Jaeeun Kil</b>*, Hoseung Kim, Minsub Kim, Joonghoon Kim, Ahreum Seo, Sungjae Lee, Minjung Jo, Jiwon Ryu, Baeseong Park, Se Jung Kwon, Dongsoo Lee",vn:"International Conference on Learning Representations (ICLR), 2026",l:[["arXiv","https://arxiv.org/abs/2603.13281"]]},
+  {v:"arXiv",sub:true,t:"SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches",a:"Minsub Kim*, <b>Jaeeun Kil</b>*, Sungjae Lee, Jiwon Ryu, Jeongtae Lee, Hanbae Seo, Hoseung Kim, Sunghwan Shim, Jaegwang Lee, Hyunjoon Jeong, Junhee Yoo, Sunghyeon Woo",vn:"Under review at MLSys 2027",l:[["arXiv","https://arxiv.org/abs/2611.35534"]]}
+];
+document.getElementById('pubs').innerHTML=pubs.map(p=>`<div class="pub"><div class="venue${p.sub?' sub':''}">${p.v}</div><div>
+<p class="pt">${p.t}${p.todo?` <span class="todo">${p.todo}</span>`:''}</p>
+<p class="au">${p.au||p.a}</p><p class="vn">${p.vn}</p>
+<div class="btns">${p.l.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div></div></div>`).join('');
+}
+</script>
+</body>
+</html>
