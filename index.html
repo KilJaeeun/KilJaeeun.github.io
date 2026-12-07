@@ -98,7 +98,12 @@ ul.int{margin:4px 0 0;padding-left:22px}
 .btns a,.btns span{font-size:12px;border:1px solid var(--ac);color:var(--ac);padding:2px 10px;border-radius:3px}
 .btns span{border-color:var(--line);color:var(--mute)}
 .note{font-size:13px;color:var(--mute);margin:10px 0 0}
-@media(max-width:560px){.pub{grid-template-columns:1fr;gap:8px}.venue{justify-self:start}}
+.pub.hasfig{grid-template-columns:96px 220px minmax(0,1fr)}
+.fig{display:block;align-self:start;background:#fff;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.fig img{display:block;width:100%;aspect-ratio:1132/940;object-fit:cover;object-position:top}
+.fig:hover{box-shadow:0 2px 8px rgba(0,0,0,.12)}
+@media(max-width:720px){.pub.hasfig{grid-template-columns:96px minmax(0,1fr)}.pub.hasfig .fig{grid-column:2;max-width:320px}.pub.hasfig .txt{grid-column:2}}
+@media(max-width:560px){.pub,.pub.hasfig{grid-template-columns:1fr;gap:8px}.pub.hasfig .fig,.pub.hasfig .txt{grid-column:1}.venue{justify-self:start}}
 </style>
 <section id="publications">
   <h2>Publications</h2>
@@ -122,16 +127,20 @@ ul.int{margin:4px 0 0;padding-left:22px}
     <ul>
       <li><b>Distributed serving for AI Factory.</b> Benchmarked llm-d and LMCache, including agentic workloads; the validated stack was adopted into NAVER Cloud's AI Factory product for HyperCLOVA X serving.</li>
       <li><b>Performance modeling.</b> Built training (fine-tuning, distillation) and inference time models that power the internal serving performance dashboard across model and hardware configurations.</li>
-      <li><b>Omni-modal inference system.</b> Decomposed the monolithic encoder–LLM–decoder of HyperCLOVA X SEED 8B Omni into independently scalable services, with modality-level resource isolation; implemented Ulysses Sequence Parallelism (USP). <a href="https://github.com/NAVER-Cloud-HyperCLOVA-X/OmniServe">[code]</a> <a href="https://clova.ai/en/tech-blog/hyperclova-x-8b-omni-serving-deep-dive-from-architecture-design-to-performance-optimization">[blog]</a></li>
+      <li><b>Omni-modal inference system.</b> Decomposed the monolithic encoder–LLM–decoder of HyperCLOVA X SEED 8B Omni into five independently scalable services, with modality-level resource isolation; implemented Ulysses Sequence Parallelism (USP). Component-level optimizations gave a 2.9× end-to-end latency improvement. <a href="https://github.com/NAVER-Cloud-HyperCLOVA-X/OmniServe">[code]</a> <a href="https://clova.ai/en/tech-blog/hyperclova-x-8b-omni-serving-deep-dive-from-architecture-design-to-performance-optimization">[blog]</a></li>
       <li><b>Dynamic speculative decoding.</b> Built an adaptive draft-length mechanism with QPS-aware fallback: 37% lower latency while avoiding a 20–50% throughput regression under high concurrency. <a href="https://clova.ai/en/tech-blog/breaking-the-speed-barrier-how-we-implemented-speculative-decoding-for-hyperclova-x">[blog]</a></li>
-      <li><b>Accelerator migration.</b> Moved CLOVA X serving from NVIDIA A100 to Intel Gaudi 2.</li>
+      <li><b>Accelerator migration.</b> Evaluated Intel Gaudi 2 (benchmarking, A/B tests, vLLM porting, Kubernetes integration, output-correctness checks) and moved <a href="https://clova-x.naver.com/">CLOVA X</a> production serving from NVIDIA A100 to Gaudi 2.</li>
+      <li><b>Production vLLM platform.</b> Ran production vLLM deployments for 2+ years (upgrades, custom features behind OpenAI-compatible APIs). Built a LangGraph-based vLLM support agent with version-aware doc/code retrieval, live diagnostics and citation validation: 83% head-to-head win rate against RunLLM on 192 real vLLM forum questions.</li>
     </ul>
   </div>
   <div class="job">
     <div class="jh"><h3>NAVER</h3><span class="when">Jun 2021 – Nov 2024</span></div>
     <p class="role">MLOps (RecsysOps) Backend Engineer</p>
     <ul>
-      <li>Owned infrastructure, data pipelines and model serving for AiRSPACE, NAVER's location- and preference-aware personalized restaurant recommendation system.</li>
+      <li><b>AiRSPACE.</b> Owned infrastructure, data pipelines and model serving for NAVER's location- and preference-aware personalized place recommendation system.</li>
+      <li><b>Data pipelines.</b> Spark/Hive batch pipelines ingesting 100M+ daily logs for NAVER Search, with data quality enforced through OpenMetadata.</li>
+      <li><b>Low-latency serving.</b> Personalized recommendation sets served with OpenSearch, FastAPI and Redis at production scale.</li>
+      <li><b>MLOps infrastructure.</b> Ran the Feature Store on Kubernetes; led adoption of ArgoCD, Argo Workflows and GitHub Actions for reproducible ML deployments.</li>
     </ul>
   </div>
 </section>
@@ -174,10 +183,10 @@ footer{margin-top:56px;background:light-dark(#222,#111);color:#ccc;text-align:ce
 {
 const pubs=[
   {v:"Under review",sub:true,t:"PANORAMA",a:"<b>Jaeeun Kil</b>*, et al.",vn:"Cross-model KV cache reuse for LLM serving · under review",l:[]},
-  {v:"ICLR 2026",t:"ICaRus: Identical Cache Reuse for Efficient Multi-Model Inference",a:"Sunghyeon Woo*, <b>Jaeeun Kil</b>*, Hoseung Kim, Minsub Kim, Joonghoon Kim, Ahreum Seo, Sungjae Lee, Minjung Jo, Jiwon Ryu, Baeseong Park, Se Jung Kwon, Dongsoo Lee",vn:"International Conference on Learning Representations (ICLR), 2026",l:[["arXiv","https://arxiv.org/abs/2603.13281"]]},
-  {v:"arXiv",sub:true,t:"SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches",a:"Minsub Kim*, <b>Jaeeun Kil</b>*, Sungjae Lee, Jiwon Ryu, Jeongtae Lee, Hanbae Seo, Hoseung Kim, Sunghwan Shim, Jaegwang Lee, Hyunjoon Jeong, Junhee Yoo, Sunghyeon Woo",vn:"Under review at MLSys 2027",l:[["arXiv","https://arxiv.org/abs/2611.35534"]]}
+  {v:"ICLR 2026",t:"ICaRus: Identical Cache Reuse for Efficient Multi-Model Inference",a:"Sunghyeon Woo*, <b>Jaeeun Kil</b>*, Hoseung Kim, Minsub Kim, Joonghoon Kim, Ahreum Seo, Sungjae Lee, Minjung Jo, Jiwon Ryu, Baeseong Park, Se Jung Kwon, Dongsoo Lee",vn:"International Conference on Learning Representations (ICLR), 2026",f:"fig-icarus.png",fa:"ICaRus: KV cache reuse across models in a multi-agent workflow",l:[["arXiv","https://arxiv.org/abs/2603.13281"]]},
+  {v:"arXiv",sub:true,t:"SpecZip: Efficient Speculative Drafter Training on Compressed Hidden-State Caches",a:"Minsub Kim*, <b>Jaeeun Kil</b>*, Sungjae Lee, Jiwon Ryu, Jeongtae Lee, Hanbae Seo, Hoseung Kim, Sunghwan Shim, Jaegwang Lee, Hyunjoon Jeong, Junhee Yoo, Sunghyeon Woo",vn:"Under review at MLSys 2027",f:"fig-speczip.png",fa:"SpecZip: online vs offline drafter training and compressed hidden-state cache",l:[["arXiv","https://arxiv.org/abs/2611.35534"]]}
 ];
-document.getElementById('pubs').innerHTML=pubs.map(p=>`<div class="pub"><div class="venue${p.sub?' sub':''}">${p.v}</div><div>
+document.getElementById('pubs').innerHTML=pubs.map(p=>`<div class="pub${p.f?' hasfig':''}"><div class="venue${p.sub?' sub':''}">${p.v}</div>${p.f?`<a class="fig" href="${p.l[0]?p.l[0][1]:p.f}"><img src="${p.f}" alt="${p.fa||p.t}" loading="lazy"></a>`:''}<div class="txt">
 <p class="pt">${p.t}${p.todo?` <span class="todo">${p.todo}</span>`:''}</p>
 <p class="au">${p.au||p.a}</p><p class="vn">${p.vn}</p>
 <div class="btns">${p.l.map(([n,u])=>`<a href="${u}">${n}</a>`).join('')}</div></div></div>`).join('');
